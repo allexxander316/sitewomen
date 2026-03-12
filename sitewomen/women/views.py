@@ -1,5 +1,6 @@
-from django.http import HttpResponse, HttpResponseNotFound, Http404
-from django.shortcuts import render
+from django.http import HttpResponse, HttpResponseNotFound, Http404, HttpResponsePermanentRedirect
+from django.shortcuts import render, redirect
+from django.urls import reverse
 
 
 def index(request):  # HttpRequest
@@ -19,7 +20,9 @@ def categories_by_slug(request, cat_slug):
 
 def archive(request, year):
     if year > 2023:
-        raise Http404()
+        uri = reverse('cats', args=('sport', ))
+        return HttpResponsePermanentRedirect(uri)
+
     return HttpResponse(f"<h1>Статьи по категориям</h1><p>year: {year}</p>")
 
 def page_not_found(request, exception):

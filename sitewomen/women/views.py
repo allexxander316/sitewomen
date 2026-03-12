@@ -1,10 +1,17 @@
 from django.http import HttpResponse, HttpResponseNotFound, Http404, HttpResponsePermanentRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
+from django.template.loader import render_to_string
 
 
 def index(request):  # HttpRequest
-    return HttpResponse('<h4>Страница приложения women.</h4>')
+    # t = render_to_string('women/index.html' )
+    # return HttpResponse(t)
+    return render(request, 'women/index.html')
+
+
+def about(request):
+    return render(request, 'women/about.html')
 
 
 def categories(request, cat_id):  # HttpRequest

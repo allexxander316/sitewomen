@@ -21,7 +21,7 @@
 {% endfor %}
 {% if user.is_authenticated %}
 	<li class="last">
-		{{user.username}} |
+		<a href="{% url 'users:profile' %}">{{user.username}}</a> |
 		<form style="display:inline-block" method="post" action="{% url 'users:logout' %}">
         {% csrf_token %}
 		<button type="submit">Выйти</button></form>

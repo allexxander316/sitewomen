@@ -110,6 +110,18 @@ ul.mainmenu li a:hover {
 	color: #FDA83D;
 }
 
+ul.mainmenu li.last button {
+    background: #3F4137;
+    font-size: 18px;
+    color: #fdc073;
+    border: none
+}
+
+ul.mainmenu li.last button:hover {
+    color: #FDA83D;
+    cursor: pointer;
+}
+
 .panelitems {
 	text-align: center;
 }

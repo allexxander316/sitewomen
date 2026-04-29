@@ -44,7 +44,9 @@ INSTALLED_APPS = [
     'users',
     'debug_toolbar',
     'social_django',
-    'captcha'
+    'captcha',
+    'django.contrib.sites',
+    'django.contrib.sitemaps',
 ]
 
 MIDDLEWARE = [
@@ -205,3 +207,5 @@ SOCIAL_AUTH_PIPELINE = (
 SOCIAL_AUTH_YANDEX_OAUTH2_KEY = 'f6c948e80af8444a9ee57f32f6372842'
 SOCIAL_AUTH_YANDEX_OAUTH2_SECRET = '67819ce1dbfa4f6a8f5e587536e31a32'
 SOCIAL_AUTH_YANDEX_OAUTH2_REDIRECT_URI = 'https://sitewomen.ru:8000/social-auth/complete/yandex-oauth2/'
+
+SITE_ID = 1

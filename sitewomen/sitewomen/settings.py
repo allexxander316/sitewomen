@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-82208(6))2hvrf--66m$_7)lmepfr7yxxa9tmy*r70fu+ikh#^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'sitewomen.ru']
 INTERNAL_IPS = ['127.0.0.1']
 
 # Application definition
@@ -145,6 +145,7 @@ LOGIN_URL = 'users:login'
 
 AUTHENTICATION_BACKENDS = (
     'social_core.backends.github.GithubOAuth2',
+    'social_core.backends.yandex.YandexOAuth2',
     'django.contrib.auth.backends.ModelBackend',
     'users.authentication.EmailAuthBackend',
 )
@@ -164,3 +165,24 @@ EMAIL_ADMIN = EMAIL_HOST_USER
 AUTH_USER_MODEL = 'users.User'
 
 DEFAULT_USER_IMAGE = MEDIA_URL + 'users/default.png'
+
+
+SOCIAL_AUTH_GITHUB_KEY = 'Ov23liyqj2btLHaDXL5e'
+SOCIAL_AUTH_GITHUB_SECRET = '8ea6581c2a150f2230f4bbb4b631c783bea6ba43'
+
+SOCIAL_AUTH_PIPELINE = (
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.auth_allowed',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'social_core.pipeline.user.create_user',
+    'users.pipeline.new_users_handler',
+    'social_core.pipeline.social_auth.associate_user',
+    'social_core.pipeline.social_auth.load_extra_data',
+    'social_core.pipeline.user.user_details',
+)
+
+SOCIAL_AUTH_YANDEX_OAUTH2_KEY = 'f6c948e80af8444a9ee57f32f6372842'
+SOCIAL_AUTH_YANDEX_OAUTH2_SECRET = '67819ce1dbfa4f6a8f5e587536e31a32'
+SOCIAL_AUTH_YANDEX_OAUTH2_REDIRECT_URI = 'https://sitewomen.ru:8000/social-auth/complete/yandex-oauth2/'

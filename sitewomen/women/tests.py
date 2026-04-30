@@ -3,11 +3,14 @@ from http import HTTPStatus
 from django.test import TestCase
 from django.urls import reverse
 
+from women.models import Women
+
 
 class GetPagesTestCase(TestCase):
-    # Инициализация перед выполнением каждого теста
+    fixtures = ['women_women.json', 'women_category.json', 'women_husband.json', 'women_tagpost.json']
+
     def setUp(self):
-        pass
+        "Инициализация перед выполнением каждого теста"
 
     def test_mainpage(self):
         path = reverse('home')
@@ -23,6 +26,25 @@ class GetPagesTestCase(TestCase):
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertRedirects(response, redirect_uri)
 
-    # Действия после выполнения каждого теста
+    def test_data_mainpage(self):
+        w = Women.published.all().select_related('cat')
+        path = reverse('home')
+        response = self.client.get(path)
+        self.assertSetEqual(response.context_data['posts'], w[:5])
+
+    def test_paginate_mainpage(self):
+        path = reverse('home')
+        page = 2
+        paginate_by = 5
+        response = self.client.get(path + f'?page={page}')
+        w = Women.published.all().select_related('cat')
+        self.assertSetEqual(response.context_data['posts'], w[(page - 1) * paginate_by: page * paginate_by])
+
+    def test_content_post(self):
+        w = Women.published.get(pk=1)
+        path = reverse('post', args=[w.slug])
+        response = self.client.get(path)
+        self.assertEqual(response.context_data['post'].content, w.content)
+
     def tearDown(self):
-        pass
+        "Действия после выполнения каждого теста"
